@@ -1,0 +1,15 @@
+---
+trigger: always_on
+---
+- Backend production mục tiêu là Appwrite; Cloudflare Pages chỉ host frontend. Supabase/Firebase/Workers-D1 là lựa chọn thay thế, không chạy song song làm nguồn dữ liệu/Auth authoritative.
+- Ưu tiên Web APIs, Node/Python/SQLite có sẵn và thư viện OSS trước dịch vụ SaaS bổ sung.
+- Không tích hợp API AI/LLM có tính phí, token credit hoặc yêu cầu nạp tiền vào runtime.
+- Không tự bật billing/pay-as-you-go, nâng cấp plan, thêm thẻ, tạo dịch vụ cloud hoặc deploy thay người dùng.
+- Phân biệt OSS, free tier có quota và miễn phí vô hạn; không gọi free tier là vô hạn.
+- Appwrite/Auth/DB/Storage/Functions phải theo `docs/14-appwrite-setup.md`, `docs/15-auth-lifecycle.md` và `docs/16-security-permissions-privacy.md`.
+- Mọi dịch vụ/dependency mới phải qua `docs/11-chinh-sach-zero-cost.md` và ghi license/usage trong `docs/10-nguon-luc-mien-phi.md` hoặc inventory.
+- Nếu không xác minh được license, quota, cách xử lý khi vượt mức hoặc việc dữ liệu được gửi ra ngoài: không tích hợp.
+- Mặc định không gửi dữ liệu học sinh, bài làm, answer key, file hoặc telemetry cho bên thứ ba.
+- Khi hết quota/mất dịch vụ: giữ dữ liệu local, hiển thị chưa đồng bộ, fail-safe; không âm thầm mất dữ liệu hoặc tự nâng gói.
+- Mọi tính năng bắt buộc phải chạy được local không API key và không AI API.
+- Khi đề xuất giải pháp, nêu rõ chi phí trực tiếp, quota, chi phí vận hành máy/điện/mạng và rủi ro khóa nhà cung cấp.

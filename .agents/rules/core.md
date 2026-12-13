@@ -1,0 +1,11 @@
+---
+trigger: always_on
+---
+- `AGENTS.md` là nguồn bất biến chung; không phá quy tắc chỉ để test qua.
+- Đọc đúng tài liệu/skill liên quan; không đoán API, phiên bản hoặc trạng thái triển khai.
+- Không thêm dependency/dịch vụ trả phí nếu chưa nêu lý do và được chấp thuận.
+- Không sửa, xóa, skip hoặc làm yếu test để có CI xanh.
+- Không báo hoàn tất nếu chưa chạy kiểm tra có thể chạy; ghi rõ lệnh, kết quả và phần chưa kiểm.
+- Phạm vi rõ thì tự làm đến hết; hỏi trước deploy, migration dữ liệu thật, xóa dữ liệu/file, đổi quyền production, phát sinh chi phí hoặc quyết định không thể đảo ngược.
+- Diff nhỏ, có mục đích; không sửa file ngoài phạm vi.
+- Ưu tiên tương thích ngược, migration an toàn, log truy vết và rollback có kế hoạch.

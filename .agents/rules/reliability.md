@@ -1,0 +1,11 @@
+---
+trigger: always_on
+---
+- Luồng ghi quan trọng có trạng thái rõ, idempotency/sequence hoặc cơ chế chống ghi lặp.
+- Mất mạng không đồng nghĩa đã lưu; phân biệt local draft, syncing, server-confirmed và conflict.
+- Retry lỗi tạm thời bằng exponential backoff + jitter; giới hạn lần và giữ idempotency key.
+- Không retry vô hạn thao tác không idempotent; không âm thầm bỏ nháp/ghi đè dữ liệu mới.
+- Thời gian, điểm, quyền có nguồn thẩm quyền phía server; kiểm stale request và clock skew.
+- API có error code ổn định; log có correlation ID, không log secret/đáp án/nội dung nhạy cảm.
+- Migration có version, backup và đường khôi phục; không phá dữ liệu cũ trong một release.
+- Khi sự cố, ưu tiên giữ dữ liệu, fail-safe và khả năng khôi phục hơn hiệu ứng UI.
